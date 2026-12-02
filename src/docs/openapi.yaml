@@ -1352,7 +1352,13 @@ paths:
         '403':
           $ref: '#/components/responses/ForbiddenError'
         '404':
-          $ref: '#/components/responses/NotFound'
+          description: Categoria não encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/responses/NotFound'
+              example:
+                message: Categoria não encontrada
         '409':
           description: Nome já utilizado ou categoria vinculada de forma que impeça alteração.
           content:
@@ -1376,12 +1382,27 @@ paths:
                 $ref: '#/components/schemas/MessageResponse'
               example:
                 message: Categoria excluída com sucesso
+        '400':
+          description: ID da categoria não está no formato UUID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/responses/BadRequest'
+              example:
+                message: ID da categoria inválido
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
           $ref: '#/components/responses/ForbiddenError'
         '404':
-          $ref: '#/components/responses/NotFound'
+          description: Categoria não encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/responses/NotFound'
+              example:
+                message: Categoria não encontrada
+          
         '409':
           description: Categoria possui vínculos ativos.
           content:
