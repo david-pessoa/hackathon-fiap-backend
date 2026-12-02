@@ -9,5 +9,9 @@ export const authRouter = Router();
 authRouter.post('/login', authController.login.bind(authController));
 authRouter.post('/logout', authController.logout.bind(authController));
 
+// #TODO: Elaborar rotas
+// POST /forgot-password
+// PUT /forgot-password
+
 authRouter.use(authMiddleware);
 authRouter.get('/me', authController.getMe.bind(authController));

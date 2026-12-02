@@ -113,7 +113,7 @@ paths:
                 message: Logout realizado com sucesso.
         '401':
           $ref: '#/components/responses/UnauthorizedError'
-  
+
   /auth/forgot-password:
     post:
       tags: [Autenticação]
@@ -153,7 +153,7 @@ paths:
                   message:
                     type: string
                     example: Houve um erro no envio do código
-  
+
     put:
       tags: [Autenticação]
       summary: Validar código de redefinição de senha
@@ -213,7 +213,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
-              example: 
+              example:
                 id: 2a8c2b4e-61f7-4f8b-9c1a-6f0b8c5a1201
                 name: Maria Silva
                 role: REQUESTER
@@ -253,7 +253,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedUsers'
               example:
-                users: 
+                users:
                   - id: 2a8c2b4e-61f7-4f8b-9c1a-6f0b8c5a1201
                     name: Maria Silva
                     role: REQUESTER
@@ -271,7 +271,7 @@ paths:
                     phone: '11987654321'
                     address: Rua das Flores, 102 - São Paulo/SP
                     image: /api/users/e5d67d85-3e41-41bb-ba9b-ba07b3cd0346/image
-                    categories: 
+                    categories:
                       - Limpeza
                       - Iluminação
                       - Vazamentos
@@ -285,11 +285,11 @@ paths:
                     image: /api/users/e5d67d85-3e41-41bb-ba9b-ba07b3cd0346/image
                     categories: null
                 pagination:
-                    currentPage: 1
-                    totalPages: 1
-                    pageLength: 3
-                    totalItems: 3
-                
+                  currentPage: 1
+                  totalPages: 1
+                  pageLength: 3
+                  totalItems: 3
+
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
@@ -520,7 +520,7 @@ paths:
                     priority: MEDIUM
                     location: Churrasqueira, Térreo
                     image: /path/to/image
-                    createdAt: "2026-11-23T00:14:34.304Z"
+                    createdAt: '2026-11-23T00:14:34.304Z'
                     rating: null
                   - id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                     requester:
@@ -536,7 +536,7 @@ paths:
                     priority: HIGH
                     location: Portão na entrada do condomínio, Térreo
                     image: /path/to/image
-                    createdAt: "2026-11-23T00:14:34.304Z"
+                    createdAt: '2026-11-23T00:14:34.304Z'
                     rating: null
                   - id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                     requester:
@@ -552,7 +552,7 @@ paths:
                     priority: MEDIUM
                     location: Entrada do condomínio, Térreo
                     image: /path/to/image
-                    createdAt: "2026-11-23T00:14:34.304Z"
+                    createdAt: '2026-11-23T00:14:34.304Z'
                     rating: null
                   - id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                     requester:
@@ -568,13 +568,13 @@ paths:
                     priority: LOW
                     location: Hall do elevador social, 5º andar, bloco A
                     image: /path/to/image
-                    createdAt: "2026-11-23T00:14:34.304Z"
+                    createdAt: '2026-11-23T00:14:34.304Z'
                     rating: 3
                   - id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                     requester:
                       id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                       name: Gabriela Nunes
-                    employee: 
+                    employee:
                       id: e5d67d85-3e41-41bb-ba9b-ba07b3cd0346
                       name: João Pedro da Silva
                     category:
@@ -586,9 +586,9 @@ paths:
                     priority: MEDIUM
                     location: Playground do condomínio, Térreo
                     image: /path/to/image
-                    createdAt: "2026-11-23T00:14:34.304Z"
+                    createdAt: '2026-11-23T00:14:34.304Z'
                     rating: 5
-                pagination:  
+                pagination:
                   currentPage: 1
                   totalPages: 1
                   pageLength: 5
@@ -653,7 +653,7 @@ paths:
                   priority: LOW
                   location: Playground, Térreo
                   image: /path/to/image
-                  createdAt: "2026-11-23T00:51:17.518Z"
+                  createdAt: '2026-11-23T00:51:17.518Z'
                   rating: null
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -693,7 +693,7 @@ paths:
                 priority: LOW
                 location: Playground, Térreo
                 image: /path/to/image
-                createdAt: "2026-11-23T00:51:17.518Z"
+                createdAt: '2026-11-23T00:51:17.518Z'
                 rating: null
         '401':
           $ref: '#/components/responses/UnauthorizedError'
@@ -725,7 +725,7 @@ paths:
                 requester:
                   id: 1ad01e32-f158-416c-9cfe-fa2eb0e7dc17
                   name: Maria da Silva
-                employee: 
+                employee:
                   id: 1ad01e32-f158-416c-9cfe-fa2eb0e7dc17
                   name: Lucas Gomes
                 category:
@@ -737,7 +737,7 @@ paths:
                 priority: LOW
                 location: Playground, Térreo
                 image: /path/to/image
-                createdAt: "2026-11-23T00:51:17.518Z"
+                createdAt: '2026-11-23T00:51:17.518Z'
                 rating: 4
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -748,10 +748,10 @@ paths:
         '404':
           description: Ocorrência não encontrada
           content:
-           application/json:
-             example:
-               message: Ocorrência não encontrada
-          
+            application/json:
+              example:
+                message: Ocorrência não encontrada
+
     delete:
       tags: [Ocorrências]
       summary: Excluir ocorrência
@@ -835,7 +835,7 @@ paths:
                 requester:
                   id: 1ad01e32-f158-416c-9cfe-fa2eb0e7dc17
                   name: Maria da Silva
-                employee: 
+                employee:
                   id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                   name: Lucas Gomes
                 category:
@@ -847,7 +847,7 @@ paths:
                 priority: LOW
                 location: Playground, Térreo
                 image: /path/to/image
-                createdAt: "2026-11-23T00:51:17.518Z"
+                createdAt: '2026-11-23T00:51:17.518Z'
                 rating: null
         '400':
           $ref: '#/components/responses/BadRequest'
@@ -902,7 +902,7 @@ paths:
                     name: Eurico Gaspar
                   previousStatus: UNDER_ANALYSIS
                   newStatus: IN_PROGRESS
-                  createdAt: "2026-11-23T00:51:17.518Z"
+                  createdAt: '2026-11-23T00:51:17.518Z'
                   observation: Equipe acionada para verificar o problema.
         '400':
           description: Transição de status inválida ou ocorrência em estado terminal.
@@ -953,7 +953,7 @@ paths:
                 requester:
                   id: 1ad01e32-f158-416c-9cfe-fa2eb0e7dc17
                   name: Maria da Silva
-                employee: 
+                employee:
                   id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                   name: Lucas Gomes
                 category:
@@ -965,7 +965,7 @@ paths:
                 priority: LOW
                 location: Playground, Térreo
                 image: /path/to/image
-                createdAt: "2026-11-23T00:51:17.518Z"
+                createdAt: '2026-11-23T00:51:17.518Z'
                 rating: 5
         '400':
           description: Avaliação fora do intervalo ou ocorrência ainda não concluída.
@@ -1007,21 +1007,21 @@ paths:
                       name: Eurico Gaspar
                     previousStatus: OPEN
                     newStatus: UNDER_ANALYSIS
-                    createdAt: "2026-11-23T00:51:17.518Z"
+                    createdAt: '2026-11-23T00:51:17.518Z'
                     observation: Verificando caso
                   - changedBy:
                       id: b1fcca4d-360d-445d-a387-60fce9a3a182
                       name: Eurico Gaspar
                     previousStatus: UNDER_ANALYSIS
                     newStatus: IN_PROGRESS
-                    createdAt: "2026-11-23T00:51:17.518Z"
+                    createdAt: '2026-11-23T00:51:17.518Z'
                     observation: Equipe acionada para resolver o caso
                   - changedBy:
                       id: b1fcca4d-360d-445d-a387-60fce9a3a182
                       name: Eurico Gaspar
                     previousStatus: IN_PROGRESS
                     newStatus: COMPLETED
-                    createdAt: "2026-11-23T00:51:17.518Z"
+                    createdAt: '2026-11-23T00:51:17.518Z'
                     observation: Caso concluído
         '401':
           $ref: '#/components/responses/UnauthorizedError'
@@ -1087,7 +1087,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-              examples: 
+              examples:
                 invalidComment:
                   summary: Comentário inválido
                   value:
@@ -1301,6 +1301,15 @@ paths:
               example:
                 id: 4a543e95-61b8-46c8-a059-7b02b598d7b3
                 name: Acessibilidade
+        '400':
+          description: ID da categoria não está no formato UUID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/responses/BadRequest'
+              example:
+                message: ID da categoria inválido
+
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '404':
@@ -1331,7 +1340,13 @@ paths:
                 id: 4a543e95-61b8-46c8-a059-7b02b598d7b3
                 name: Manutenção elétrica
         '400':
-          $ref: '#/components/responses/BadRequest'
+          description: ID da categoria não está no formato UUID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/responses/BadRequest'
+              example:
+                message: ID da categoria inválido
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
@@ -1378,7 +1393,7 @@ paths:
 
   /users/{id}/categories:
     get:
-      tags: [Categorias]
+      tags: [Usuários]
       summary: Listar categorias de um funcionário
       description: Retorna as categorias associadas ao funcionário informado.
       security:
@@ -1406,7 +1421,7 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
     put:
-      tags: [Categorias]
+      tags: [Usuários]
       summary: Definir categorias de atuação do funcionário
       description: Ação restrita ao gestor. Substitui o conjunto de categorias associado ao funcionário.
       security:
@@ -1449,7 +1464,6 @@ paths:
           $ref: '#/components/responses/ForbiddenError'
         '404':
           $ref: '#/components/responses/NotFound'
-
 
   /occurrences/{id}/requests:
     parameters:
@@ -1546,7 +1560,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OccurrenceRequest'
-                    
+
         '401':
           $ref: '#/components/responses/UnauthorizedError'
         '403':
@@ -1850,13 +1864,13 @@ components:
 
     Category:
       type: object
-      properties: 
+      properties:
         id:
           type: string
           format: uuid
         name:
           type: string
-      
+
     Occurrence:
       type: object
       properties:
@@ -1895,7 +1909,7 @@ components:
           nullable: true
           description: Avaliação do solicitante após a conclusão.
       required: [id, requester, category, title, description, status, priority, location, createdAt]
-    
+
     OccurrenceEmployeeDashboard:
       type: object
       properties:
@@ -2017,7 +2031,6 @@ components:
           type: string
           nullable: true
       required: [id, occurrenceId, newStatus, changedAt, changedBy]
-
 
     OccurrenceRequestType:
       type: string
@@ -2151,7 +2164,7 @@ components:
               type: integer
             low:
               type: integer
-        
+
         byCategory:
           $ref: '#/components/schemas/Category'
         total:
@@ -2195,11 +2208,11 @@ components:
             properties:
               manager:
                 type: object
-                properties: 
-                  id: 
+                properties:
+                  id:
                     type: string
                     example: b1fcca4d-360d-445d-a387-60fce9a3a182
-                  name: 
+                  name:
                     type: string
                     example: Francisco Ferraz
               occurrence:
