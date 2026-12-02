@@ -8,3 +8,8 @@ export function isEmpty(list: any[]) {
   if (list.length == 0) return null;
   else return list;
 }
+
+export function hasItems(list: any[]) {
+  if (list.length == 0) return false;
+  else return true;
+}

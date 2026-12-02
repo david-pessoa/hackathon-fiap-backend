@@ -1,6 +1,6 @@
 import { AppError } from '../../middlewares/errorHandler';
 
-import { isUUID } from '../../utils/functions';
+import { hasItems, isUUID } from '../../utils/functions';
 import { CreateAndUpdateCategoryDTO } from '../../dto/CreateAndUpdateCategoryDTO';
 import { categoryRepository } from '../../repositories/CategoryRepository';
 
@@ -15,7 +15,7 @@ export class UpdateCategoryService {
     });
 
     if (!category) {
-      throw new AppError(404, 'Categoria não encontrado');
+      throw new AppError(404, 'Categoria não encontrada');
     }
 
     const existingCategory = await categoryRepository.find({
@@ -24,7 +24,7 @@ export class UpdateCategoryService {
       },
     });
 
-    if (existingCategory) {
+    if (hasItems(existingCategory)) {
       throw new AppError(409, 'Já existe uma categoria com esse nome!');
     }
 

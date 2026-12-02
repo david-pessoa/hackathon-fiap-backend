@@ -2,7 +2,7 @@ import { AppError } from '../../middlewares/errorHandler';
 import { categoryRepository } from '../../repositories/CategoryRepository';
 import { occurenceRepository } from '../../repositories/OccurenceRepository';
 import { userRepository } from '../../repositories/UserRepository';
-import { isUUID } from '../../utils/functions';
+import { hasItems, isUUID } from '../../utils/functions';
 
 export class DeleteCategoryService {
   async execute(id: string) {
@@ -24,7 +24,7 @@ export class DeleteCategoryService {
       },
     });
 
-    if (occurrencesWithCategory) {
+    if (hasItems(occurrencesWithCategory)) {
       throw new AppError(409, 'Esta categoria possuí vínculos ativos');
     }
 
@@ -34,7 +34,7 @@ export class DeleteCategoryService {
       },
     });
 
-    if (employeesWithCategory) {
+    if (hasItems(employeesWithCategory)) {
       throw new AppError(409, 'Esta categoria possuí vínculos ativos');
     }
 

@@ -8,7 +8,6 @@ import bcrypt from 'bcryptjs';
 
 export class CreateUserService {
   async execute(dados: CreateUserDTO, usuarioLogado: User | undefined) {
-    console.log('O usuário logado:', usuarioLogado);
 
     const usuarioExistente = await userRepository.findOne({
       where: [{ cpf: dados.cpf }, { email: dados.email }],
