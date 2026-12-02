@@ -15,11 +15,11 @@ tags:
   - name: Usuários
   - name: Ocorrências
   - name: Comentários
-  - name: Categorias
   - name: Histórico de status
-  - name: Dashboard
-  - name: Imagens
   - name: Pedidos de encerramento de ocorrência
+  - name: Dashboard
+  - name: Categorias
+  - name: Imagens
 
 paths:
   /auth/login:
