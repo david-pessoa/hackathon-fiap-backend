@@ -1,4 +1,12 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  Unique,
+} from 'typeorm';
 import { Occurrence } from './Occurrence';
 import { User } from './User';
 import { OccurrenceRequestStatus, OccurrenceRequestType } from '../types/TablesEnums';
@@ -9,11 +17,11 @@ export class OccurrenceRequest {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @Column()
-  reviewedAt!: Date;
+  @Column({ type: 'timestamptz', nullable: true })
+  reviewedAt!: Date | null;
 
   @Column({ nullable: false })
   reason!: string;

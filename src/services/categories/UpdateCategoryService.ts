@@ -6,7 +6,7 @@ import { categoryRepository } from '../../repositories/CategoryRepository';
 
 export class UpdateCategoryService {
   async execute(id: string, dados: CreateAndUpdateCategoryDTO) {
-    if (isUUID(id)) {
+    if (!isUUID(id)) {
       throw new AppError(400, 'ID da categoria inválido');
     }
 

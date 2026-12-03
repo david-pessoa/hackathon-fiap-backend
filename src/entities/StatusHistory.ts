@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
 import { Occurrence } from './Occurrence';
 import { User } from './User';
 import { OccurrenceStatus } from '../types/TablesEnums';
@@ -9,7 +9,7 @@ export class StatusHistory {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
   @Column()

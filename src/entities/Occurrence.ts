@@ -1,8 +1,8 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   JoinColumn,
-  ManyToMany,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
@@ -46,7 +46,7 @@ export class Occurrence {
   @Column({ type: 'bytea', name: 'image', nullable: true })
   image!: Buffer | null;
 
-  @Column()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
   @Column({

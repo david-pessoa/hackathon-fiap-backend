@@ -32,7 +32,7 @@ export class CreateOccurrenceService {
 
     const category = await categoryRepository.findOne({
       where: {
-        name: dados.categoryId,
+        id: dados.categoryId,
       },
     });
 

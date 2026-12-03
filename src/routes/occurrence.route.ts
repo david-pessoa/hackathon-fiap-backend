@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authMiddleware, authorizeRoles } from '../middlewares/authMiddleware';
 import { occurrenceController } from '../controllers/OccurrenceController';
+import { upload } from '../middlewares/uploadMiddleware';
 
 export const occurrenceRouter = Router();
 
@@ -9,5 +10,6 @@ occurrenceRouter.get('/', occurrenceController.list.bind(occurrenceController));
 occurrenceRouter.post(
   '/',
   authorizeRoles('REQUESTER'),
+  upload.single('image'),
   occurrenceController.create.bind(occurrenceController)
 );

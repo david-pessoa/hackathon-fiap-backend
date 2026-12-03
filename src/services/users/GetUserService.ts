@@ -5,7 +5,7 @@ import { isUUID, isEmpty } from '../../utils/functions';
 export class GetUserService {
   async execute(id: string) {
 
-    if (isUUID(id)) {
+    if (!isUUID(id)) {
       throw new AppError(400, 'ID de usuário inválido');
     }
 

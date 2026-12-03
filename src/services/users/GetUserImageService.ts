@@ -5,7 +5,7 @@ import { isUUID } from '../../utils/functions';
 export class GetUserImageService {
   async execute(id: string) {
 
-    if (isUUID(id)) {
+    if (!isUUID(id)) {
       throw new AppError(400, 'ID de usuário inválido');
     }
 

@@ -18,6 +18,9 @@ import { CreateStatusHistoryTable1795744795559 } from '../migrations/17957447955
 import { CommentTable1795745816103 } from '../migrations/1795745816103-CommentTable';
 import { OccurenceRequestTable1795747389598 } from '../migrations/1795747389598-OccurenceRequestTable';
 import { CorrigeColunaCategories1795824884058 } from '../migrations/1795824884058-CorrigeColunaCategories';
+import { FixTypo1796258389809 } from '../migrations/1796258389809-FixTypo';
+import { FixCreatedAtColumnNameOnOccurrences1796259580885 } from '../migrations/1796259580885-Fix-created_at-ColumnName-On-Occurrences';
+import { AddCreateDateColumn1796262872462 } from '../migrations/1796262872462-AddCreateDateColumn';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -49,5 +52,8 @@ export const AppDataSource = new DataSource({
     CommentTable1795745816103,
     OccurenceRequestTable1795747389598,
     CorrigeColunaCategories1795824884058,
+    FixTypo1796258389809,
+    FixCreatedAtColumnNameOnOccurrences1796259580885,
+    AddCreateDateColumn1796262872462
   ],
 });
