@@ -1,4 +1,4 @@
 import { AppDataSource } from '../config/data-source';
-import { OccurenceRequest } from '../entities/OccurenceRequest';
+import { OccurrenceRequest } from '../entities/OccurrenceRequest';
 
-export const occurenceRequestRepository = AppDataSource.getRepository(OccurenceRequest);
+export const occurrenceRequestRepository = AppDataSource.getRepository(OccurrenceRequest);

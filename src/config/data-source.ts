@@ -5,11 +5,11 @@ import { env } from './env';
 import { User } from '../entities/User';
 import { Role } from '../entities/Role';
 import { Category } from '../entities/Category';
-import { Occurence } from '../entities/Occurence';
-import { OccurenceView } from '../entities/OccurenceView';
+import { Occurrence } from '../entities/Occurrence';
+import { OccurrenceView } from '../entities/OccurrenceView';
 import { StatusHistory } from '../entities/StatusHistory';
 import { Comment } from '../entities/Comment';
-import { OccurenceRequest } from '../entities/OccurenceRequest';
+import { OccurrenceRequest } from '../entities/OccurrenceRequest';
 
 import { InitialSchema1795650437924 } from '../migrations/1795650437924-InitialSchema';
 import { CreateOccurenceTable1795741884534 } from '../migrations/1795741884534-CreateOccurenceTable';
@@ -35,11 +35,11 @@ export const AppDataSource = new DataSource({
     User,
     Role,
     Category,
-    Occurence,
-    OccurenceView,
+    Occurrence,
+    OccurrenceView,
     StatusHistory,
     Comment,
-    OccurenceRequest,
+    OccurrenceRequest,
   ],
   migrations: [
     InitialSchema1795650437924,
@@ -48,6 +48,6 @@ export const AppDataSource = new DataSource({
     CreateStatusHistoryTable1795744795559,
     CommentTable1795745816103,
     OccurenceRequestTable1795747389598,
-    CorrigeColunaCategories1795824884058
+    CorrigeColunaCategories1795824884058,
   ],
 });

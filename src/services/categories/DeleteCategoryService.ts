@@ -1,6 +1,6 @@
 import { AppError } from '../../middlewares/errorHandler';
 import { categoryRepository } from '../../repositories/CategoryRepository';
-import { occurenceRepository } from '../../repositories/OccurenceRepository';
+import { occurrenceRepository } from '../../repositories/OccurrenceRepository';
 import { userRepository } from '../../repositories/UserRepository';
 import { hasItems, isUUID } from '../../utils/functions';
 
@@ -18,7 +18,7 @@ export class DeleteCategoryService {
       throw new AppError(404, 'Categoria não encontrada');
     }
 
-    const occurrencesWithCategory = await occurenceRepository.find({
+    const occurrencesWithCategory = await occurrenceRepository.find({
       where: {
         category,
       },

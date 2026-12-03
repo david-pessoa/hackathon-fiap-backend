@@ -1,12 +1,21 @@
-import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn, } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  JoinTable,
+  ManyToMany,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 import { Role } from './Role';
 import { Category } from './Category';
-import { Occurence } from './Occurence';
-import { OccurenceView } from './OccurenceView';
+import { Occurrence } from './Occurrence';
+import { OccurrenceView } from './OccurrenceView';
 import { StatusHistory } from './StatusHistory';
 import { Comment } from './Comment';
-import { OccurenceRequest } from './OccurenceRequest';
+import { OccurrenceRequest } from './OccurrenceRequest';
 
 @Entity('users')
 export class User {
@@ -40,16 +49,16 @@ export class User {
 
   @ManyToMany(() => Category, categories => categories.users, { nullable: true })
   @JoinTable()
-  categories!: Category[];
+  categories!: Category[] | null;
 
-  @OneToMany(() => Occurence, occurence => occurence.requester)
-  requestedOccurences!: Occurence[];
+  @OneToMany(() => Occurrence, occurrence => occurrence.requester)
+  requestedOccurrences!: Occurrence[];
 
-  @OneToMany(() => Occurence, occurence => occurence.assignedEmployee)
-  assignedOccurences!: Occurence[];
+  @OneToMany(() => Occurrence, occurrence => occurrence.assignedEmployee)
+  assignedOccurrences!: Occurrence[];
 
-  @OneToMany(() => OccurenceView, occurenceViews => occurenceViews.user)
-  viewedOccurences!: OccurenceView[];
+  @OneToMany(() => OccurrenceView, occurrenceViews => occurrenceViews.user)
+  viewedOccurrences!: OccurrenceView[];
 
   @OneToMany(() => StatusHistory, statusHistory => statusHistory.changedBy)
   statusHistory!: StatusHistory[];
@@ -57,10 +66,9 @@ export class User {
   @OneToMany(() => Comment, comment => comment.user)
   comments!: Comment[];
 
-  @OneToMany(() => OccurenceRequest, occurenceRequest => occurenceRequest.requestedBy)
-  closeOccurenceRequests!: OccurenceRequest[];
+  @OneToMany(() => OccurrenceRequest, occurrenceRequest => occurrenceRequest.requestedBy)
+  closeOccurrenceRequests!: OccurrenceRequest[];
 
-  @OneToMany(() => OccurenceRequest, occurenceRequest => occurenceRequest.reviewedBy)
-  reviewedOccurences!: OccurenceRequest[];
-
+  @OneToMany(() => OccurrenceRequest, occurrenceRequest => occurrenceRequest.reviewedBy)
+  reviewedOccurrences!: OccurrenceRequest[];
 }

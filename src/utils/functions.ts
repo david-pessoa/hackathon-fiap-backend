@@ -4,12 +4,16 @@ export function isUUID(id: string) {
   else return false;
 }
 
-export function isEmpty(list: any[]) {
-  if (list.length == 0) return null;
+export function isEmpty(list: any[] | null) {
+  // retorna null se a lista está vazia e a própria lista caso contrário
+
+  if (list == null) return null;
+  else if (list.length == 0) return null;
   else return list;
 }
 
 export function hasItems(list: any[]) {
+  // retorna false para lista vazia e true caso contrário
   if (list.length == 0) return false;
   else return true;
 }

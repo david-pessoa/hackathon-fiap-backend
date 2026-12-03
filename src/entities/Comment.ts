@@ -1,9 +1,9 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from 'typeorm';
-import { Occurence } from './Occurence';
+import { Occurrence } from './Occurrence';
 import { User } from './User';
 
 @Entity('comments')
-@Unique(['occurence', 'user'])
+@Unique(['occurrence', 'user'])
 export class Comment {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
@@ -11,15 +11,15 @@ export class Comment {
   @Column()
   createdAt!: Date;
 
-  @Column({nullable: false})
+  @Column({ nullable: false })
   content!: string;
 
-  @ManyToOne(() => Occurence, occurence => occurence.comments, {
+  @ManyToOne(() => Occurrence, occurrence => occurrence.comments, {
     nullable: false,
     onDelete: 'CASCADE',
   })
-  @JoinColumn({ name: 'occurence_id' })
-  occurence!: Occurence;
+  @JoinColumn({ name: 'occurrence_id' })
+  occurrence!: Occurrence;
 
   @ManyToOne(() => User, user => user.comments, { nullable: true, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })

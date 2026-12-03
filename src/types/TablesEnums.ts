@@ -1,4 +1,4 @@
-export enum OccurenceStatus {
+export enum OccurrenceStatus {
   OPEN = 'OPEN',
   UNDER_ANALYSIS = 'UNDER_ANALYSIS',
   IN_PROGRESS = 'IN_PROGRESS',
@@ -6,13 +6,13 @@ export enum OccurenceStatus {
   COMPLETED = 'COMPLETED',
 }
 
-export enum OccurencePriority {
+export enum OccurrencePriority {
   LOW = 'LOW',
   MEDIUM = 'MEDIUM',
   HIGH = 'HIGH',
 }
 
-export enum OccurenceRating {
+export enum OccurrenceRating {
   ONE = 1,
   TWO = 2,
   THREE = 3,
@@ -20,13 +20,13 @@ export enum OccurenceRating {
   FIVE = 5,
 }
 
-export enum OccurenceRequestStatus {
+export enum OccurrenceRequestStatus {
   PENDING = 'PENDING',
   APPROVED = 'APPROVED',
   REJECTED = 'REJECTED'
 }
 
-export enum OccurenceRequestType {
+export enum OccurrenceRequestType {
   COMPLETION = 'COMPLETION',
   CANCELLATION = 'CANCELLATION',
 }

@@ -1,6 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn, ManyToMany, OneToMany } from 'typeorm';
 import { User } from './User';
-import { Occurence } from './Occurence';
+import { Occurrence } from './Occurrence';
 
 @Entity('categories')
 export class Category {
@@ -13,6 +13,6 @@ export class Category {
   @ManyToMany(() => User, users => users.categories)
   users!: User[];
 
-  @OneToMany(() => Occurence, occurences => occurences.category)
-  occurence!: Occurence[];
+  @OneToMany(() => Occurrence, occurrences => occurrences.category)
+  occurrence!: Occurrence[];
 }
