@@ -15,11 +15,11 @@ export class OccurrenceController {
 
   async list(request: Request, response: Response, next: NextFunction) {
     try {
-      const page = Number(request.params.page ?? 1);
-      const limit = Number(request.params.limit ?? 10);
-      const status = String(request.params.status ?? '');
-      const priority = String(request.params.priority ?? '');
-      const categoryId = String(request.params.categoryId ?? '');
+      const page = Number(request.query.page ?? 1);
+      const limit = Number(request.query.limit ?? 10);
+      const status = String(request.query.status ?? '');
+      const priority = String(request.query.priority ?? '');
+      const categoryId = String(request.query.categoryId ?? '');
 
       const occurrencesList = await listOccurrencesService.execute(
         page,

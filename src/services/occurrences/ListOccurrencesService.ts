@@ -1,6 +1,5 @@
 import { hasItems, isUUID } from '../../utils/functions';
 import { AppError } from '../../middlewares/errorHandler';
-import { Occurrence } from '../../entities/Occurrence';
 import { OccurrencePriority, OccurrenceStatus } from '../../types/TablesEnums';
 import { occurrenceRepository } from '../../repositories/OccurrenceRepository';
 
@@ -22,11 +21,10 @@ export class ListOccurrencesService {
     let filters: string[] = [];
     let prioritySQL = '';
     if (priority) {
-      console.log(typeof priority)
       if (!Object.values(OccurrencePriority).includes(priorityUpper as OccurrencePriority)) {
         throw new AppError(404, 'Prioridade inválida');
       }
-      prioritySQL = `priority = ${priority}`;
+      prioritySQL = `o.priority = '${priority}'`;
       filters.push(prioritySQL);
     }
 
@@ -35,7 +33,7 @@ export class ListOccurrencesService {
       if (!Object.values(OccurrenceStatus).includes(statusUpper as OccurrenceStatus)) {
         throw new AppError(404, 'Status inválido');
       }
-      statusSQL = `status = ${status}`;
+      statusSQL = `o.status = '${status}'`;
       filters.push(statusSQL);
     }
 
@@ -44,7 +42,7 @@ export class ListOccurrencesService {
       if (!isUUID(categoryId)) {
         throw new AppError(400, 'ID da categoria inválido');
       }
-      categorySQL = `category_id = ${categoryId}`;
+      categorySQL = `o.category_id = '${categoryId}'`;
       filters.push(categorySQL);
     } else {
       // Senão, retorna todas as ocorrências
@@ -52,11 +50,11 @@ export class ListOccurrencesService {
 
     let filterSQL = '';
     if (hasItems(filters)) {
-      filterSQL = 'WHERE';
+      filterSQL = 'WHERE ';
 
       for (let i = 0; i < filters.length; i++) {
         if (i > 0) {
-          filterSQL = filterSQL + 'AND';
+          filterSQL = filterSQL + ' AND ';
         }
         filterSQL = filterSQL + filters[i];
       }
@@ -65,12 +63,14 @@ export class ListOccurrencesService {
     // Paginação
     let skip = (currentPage - 1) * pageLength; //OFFSET: determina a página atual através dos registros que devem ser pulados
 
-    const occurrences: Occurrence[] = await occurrenceRepository.query(`
-      SELECT o.id, o.title, o.description, o.status, o.priority, o.location, o.image, o.created_at, o.rating, o.requester_id, r.name, o.employee_id, e.name, o.category_id, c.name
+    const occurrences: any[] = await occurrenceRepository.query(`
+      SELECT o.id, o.title, o.description, o.status, o.priority, o.location, 
+      o.image, o.created_at, o.rating, o.requester_id, r.name AS requester_name, 
+      o.employee_id, e.name AS employee_name, o.category_id, c.name AS category_name
       FROM occurrences AS o
       JOIN categories AS c ON o.category_id = c.id
       JOIN users AS r ON o.requester_id = r.id
-      JOIN users AS e ON o.employee_id = e.id
+      LEFT JOIN users AS e ON o.employee_id = e.id
       ${filterSQL}
       ORDER BY
         CASE o.priority
@@ -88,18 +88,18 @@ export class ListOccurrencesService {
       occurrences: occurrences.map(occurrence => ({
         id: occurrence.id,
         requester: {
-          id: occurrence.requester.id,
-          name: occurrence.requester.name,
+          id: occurrence.requester_id,
+          name: occurrence.requester_name,
         },
-        employee: occurrence.assignedEmployee
+        employee: occurrence.employee_id
           ? {
-              id: occurrence.assignedEmployee.id,
-              name: occurrence.assignedEmployee.name,
+              id: occurrence.employee_id,
+              name: occurrence.employee_name,
             }
           : null,
         category: {
-          id: occurrence.category.id,
-          name: occurrence.category.name,
+          id: occurrence.category_id,
+          name: occurrence.category_name,
         },
         title: occurrence.title,
         description: occurrence.description,
@@ -107,7 +107,7 @@ export class ListOccurrencesService {
         priority: occurrence.priority,
         location: occurrence.location,
         image: occurrence.image ? `/api/occurrence/${occurrence.id}/image` : null,
-        createdAt: occurrence.createdAt,
+        createdAt: occurrence.created_at,
         rating: occurrence.rating,
       })),
       pagination: {
