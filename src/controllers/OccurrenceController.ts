@@ -1,17 +1,18 @@
 import { NextFunction, Request, Response } from 'express';
 import { listOccurrencesService } from '../services/occurrences/ListOccurrencesService';
 import { createOccurrenceService } from '../services/occurrences/CreateOccurrenceService';
+import { getOccurrenceService } from '../services/occurrences/GetOccurrenceService';
 
 export class OccurrenceController {
-  // async getById(request: Request, response: Response, next: NextFunction) {
-  //   try {
-  //     const id = String(request.params.id);
-  //     const category = await getCategoryService.execute(id);
-  //     return response.status(200).json(category);
-  //   } catch (error) {
-  //     return next(error);
-  //   }
-  // }
+  async getById(request: Request, response: Response, next: NextFunction) {
+    try {
+      const id = String(request.params.id);
+      const occurrence = await getOccurrenceService.execute(id);
+      return response.status(200).json(occurrence);
+    } catch (error) {
+      return next(error);
+    }
+  }
 
   async list(request: Request, response: Response, next: NextFunction) {
     try {

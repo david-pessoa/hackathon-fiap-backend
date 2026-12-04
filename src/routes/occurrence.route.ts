@@ -7,6 +7,7 @@ export const occurrenceRouter = Router();
 
 occurrenceRouter.use(authMiddleware);
 occurrenceRouter.get('/', occurrenceController.list.bind(occurrenceController));
+occurrenceRouter.get('/:id', occurrenceController.getById.bind(occurrenceController));
 occurrenceRouter.post(
   '/',
   authorizeRoles('REQUESTER'),
