@@ -1,7 +1,6 @@
 import { AppError } from '../../middlewares/errorHandler';
 import { occurrenceRepository } from '../../repositories/OccurrenceRepository';
-import { userRepository } from '../../repositories/UserRepository';
-import { hasItems, isUUID } from '../../utils/functions';
+import { isUUID } from '../../utils/functions';
 
 export class DeleteOccurrenceService {
   async execute(id: string) {
