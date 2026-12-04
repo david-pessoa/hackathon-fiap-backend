@@ -4,6 +4,8 @@ import { createOccurrenceService } from '../services/occurrences/CreateOccurrenc
 import { getOccurrenceService } from '../services/occurrences/GetOccurrenceService';
 import { updateOccurrenceService } from '../services/occurrences/UpdateOccurrenceService';
 import { deleteOccurrenceService } from '../services/occurrences/DeleteOccurrenceService';
+import { getOccurrenceImageService } from '../services/occurrences/GetOccurrenceImageService';
+import { getImageMimeType } from '../services/imageMimeType';
 
 export class OccurrenceController {
   async getById(request: Request, response: Response, next: NextFunction) {
@@ -71,6 +73,32 @@ export class OccurrenceController {
       return next(error)
     }
   }
+
+  async getImage(request: Request, response: Response, next: NextFunction) {
+      try {
+        const id = String(request.params.id);
+        const userImage = await getOccurrenceImageService.execute(id);
+  
+        if (!userImage) {
+          return response.status(404).json({
+            message: 'Imagem não encontrada',
+          });
+        }
+  
+        const mimeType = getImageMimeType(userImage);
+  
+        if (!mimeType) {
+          return response.status(415).json({
+            message: 'Tipo de imagem não identificado',
+          });
+        }
+  
+        response.type(mimeType);
+        return response.send(userImage);
+      } catch (error) {
+        return next(error);
+      }
+    }
 }
 
 export const occurrenceController = new OccurrenceController();

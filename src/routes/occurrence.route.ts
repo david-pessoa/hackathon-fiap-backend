@@ -25,3 +25,5 @@ occurrenceRouter.post(
   upload.single('image'),
   occurrenceController.create.bind(occurrenceController)
 );
+
+occurrenceRouter.get('/:id/image', occurrenceController.getImage);
