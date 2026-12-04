@@ -8,6 +8,11 @@ export const occurrenceRouter = Router();
 occurrenceRouter.use(authMiddleware);
 occurrenceRouter.get('/', occurrenceController.list.bind(occurrenceController));
 occurrenceRouter.get('/:id', occurrenceController.getById.bind(occurrenceController));
+occurrenceRouter.delete(
+  '/:id',
+  authorizeRoles('REQUESTER'),
+  occurrenceController.delete.bind(occurrenceController)
+);
 occurrenceRouter.put(
   '/:id',
   authorizeRoles('REQUESTER', 'MANAGER'),

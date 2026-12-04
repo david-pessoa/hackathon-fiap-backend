@@ -3,6 +3,7 @@ import { listOccurrencesService } from '../services/occurrences/ListOccurrencesS
 import { createOccurrenceService } from '../services/occurrences/CreateOccurrenceService';
 import { getOccurrenceService } from '../services/occurrences/GetOccurrenceService';
 import { updateOccurrenceService } from '../services/occurrences/UpdateOccurrenceService';
+import { deleteOccurrenceService } from '../services/occurrences/DeleteOccurrenceService';
 
 export class OccurrenceController {
   async getById(request: Request, response: Response, next: NextFunction) {
@@ -61,15 +62,15 @@ export class OccurrenceController {
     }
   }
 
-  // async delete(request: Request, response: Response, next: NextFunction) {
-  //   try {
-  //     const id = String(request.params.id)
-  //     const result = await deleteCategoryService.execute(id)
-  //     return response.status(200).json(result);
-  //   } catch (error) {
-  //     return next(error)
-  //   }
-  // }
+  async delete(request: Request, response: Response, next: NextFunction) {
+    try {
+      const id = String(request.params.id)
+      const result = await deleteOccurrenceService.execute(id)
+      return response.status(200).json(result);
+    } catch (error) {
+      return next(error)
+    }
+  }
 }
 
 export const occurrenceController = new OccurrenceController();
