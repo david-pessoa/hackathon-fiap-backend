@@ -1,11 +1,10 @@
 import { OccurrencePriority } from "../types/TablesEnums";
 
-export interface CreateOccurrenceDTO {
+export interface CreateAndUpdateOccurrenceDTO {
   title: string;
   description: string;
   categoryId: string;
   location: string;
   priority: OccurrencePriority;
   image: Buffer;
-  requesterId: string; 
 }

@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import { listOccurrencesService } from '../services/occurrences/ListOccurrencesService';
 import { createOccurrenceService } from '../services/occurrences/CreateOccurrenceService';
 import { getOccurrenceService } from '../services/occurrences/GetOccurrenceService';
+import { updateOccurrenceService } from '../services/occurrences/UpdateOccurrenceService';
 
 export class OccurrenceController {
   async getById(request: Request, response: Response, next: NextFunction) {
@@ -47,15 +48,18 @@ export class OccurrenceController {
     }
   }
 
-  // async update(request: Request, response: Response, next: NextFunction) {
-  //   try {
-  //     const id = String(request.params.id);
-  //     const updatedCategory = await updateCategoryService.execute(id, request.body);
-  //     return response.status(200).json(updatedCategory);
-  //   } catch (error) {
-  //     return next(error);
-  //   }
-  // }
+  async update(request: Request, response: Response, next: NextFunction) {
+    try {
+      const id = String(request.params.id);
+      const updatedCategory = await updateOccurrenceService.execute(id, {
+        ...request.body,
+        image: request.file?.buffer,
+      });
+      return response.status(200).json(updatedCategory);
+    } catch (error) {
+      return next(error);
+    }
+  }
 
   // async delete(request: Request, response: Response, next: NextFunction) {
   //   try {

@@ -1,5 +1,5 @@
 
-import { CreateOccurrenceDTO } from '../../dto/CreateOccurrenceDTO';
+import { CreateAndUpdateOccurrenceDTO } from '../../dto/CreateAndUpdateOccurrenceDTO';
 import { User } from '../../entities/User';
 import { AppError } from '../../middlewares/errorHandler';
 import { categoryRepository } from '../../repositories/CategoryRepository';
@@ -8,7 +8,7 @@ import { OccurrencePriority, OccurrenceStatus } from '../../types/TablesEnums';
 import { isUUID } from '../../utils/functions';
 
 export class CreateOccurrenceService {
-  async execute(dados: CreateOccurrenceDTO, loggedUser: User) {
+  async execute(dados: CreateAndUpdateOccurrenceDTO, loggedUser: User) {
     if (
       !dados.title ||
       !dados.description ||

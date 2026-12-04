@@ -1,41 +1,71 @@
 import { AppError } from '../../middlewares/errorHandler';
+import { isUUID } from '../../utils/functions';
+import { occurrenceRepository } from '../../repositories/OccurrenceRepository';
+import { CreateAndUpdateOccurrenceDTO } from '../../dto/CreateAndUpdateOccurrenceDTO';
 
-import { hasItems, isUUID } from '../../utils/functions';
-import { CreateAndUpdateCategoryDTO } from '../../dto/CreateAndUpdateCategoryDTO';
-import { categoryRepository } from '../../repositories/CategoryRepository';
-
-export class UpdateCategoryService {
-  async execute(id: string, dados: CreateAndUpdateCategoryDTO) {
+export class UpdateOccurrenceService {
+  async execute(id: string, dados: CreateAndUpdateOccurrenceDTO) {
     if (!isUUID(id)) {
-      throw new AppError(400, 'ID da categoria inválido');
+      throw new AppError(400, 'ID da ocorrência inválido');
     }
 
-    const category = await categoryRepository.findOne({
+    const occurrence = await occurrenceRepository.findOne({
       where: { id },
+      relations: ['requester', 'category', 'assignedEmployee'],
     });
 
-    if (!category) {
-      throw new AppError(404, 'Categoria não encontrada');
+    if (!occurrence) {
+      throw new AppError(404, 'Ocorrência não encontrada');
     }
 
-    const existingCategory = await categoryRepository.find({
-      where: {
-        name: dados.name,
+    if (dados.title) {
+      occurrence.title = dados.title;
+    }
+
+    if (dados.description) {
+      occurrence.description = dados.description;
+    }
+
+    if (dados.priority) {
+      occurrence.priority = dados.priority;
+    }
+
+    if (dados.location) {
+      occurrence.location = dados.location;
+    }
+
+    if (dados.image) {
+      occurrence.image = dados.image;
+    }
+
+    await occurrenceRepository.save(occurrence);
+
+    return {
+      id: occurrence.id,
+      requester: {
+        id: occurrence.requester.id,
+        name: occurrence.requester.name,
       },
-    });
-
-    if (hasItems(existingCategory)) {
-      throw new AppError(409, 'Já existe uma categoria com esse nome!');
-    }
-
-    if (dados.name) {
-      category.name = dados.name;
-    }
-
-    await categoryRepository.save(category);
-
-    return category;
+      employee: occurrence.assignedEmployee?.id
+        ? {
+            id: occurrence.assignedEmployee.id,
+            name: occurrence.assignedEmployee.name,
+          }
+        : null,
+      category: {
+        id: occurrence.category.id,
+        name: occurrence.category.name,
+      },
+      title: occurrence.title,
+      description: occurrence.description,
+      status: occurrence.status,
+      priority: occurrence.priority,
+      location: occurrence.location,
+      image: occurrence.image ? `/api/occurrence/${occurrence.id}/image` : null,
+      createdAt: occurrence.createdAt,
+      rating: occurrence.rating,
+    };
   }
 }
 
-export const updateCategoryService = new UpdateCategoryService();
+export const updateOccurrenceService = new UpdateOccurrenceService();
