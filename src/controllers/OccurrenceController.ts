@@ -6,6 +6,7 @@ import { updateOccurrenceService } from '../services/occurrences/UpdateOccurrenc
 import { deleteOccurrenceService } from '../services/occurrences/DeleteOccurrenceService';
 import { getOccurrenceImageService } from '../services/occurrences/GetOccurrenceImageService';
 import { getImageMimeType } from '../services/imageMimeType';
+import { assignOccurrenceToEmployeeService } from '../services/occurrences/AssignOccurrenceToEmployee';
 
 export class OccurrenceController {
   async getById(request: Request, response: Response, next: NextFunction) {
@@ -66,39 +67,52 @@ export class OccurrenceController {
 
   async delete(request: Request, response: Response, next: NextFunction) {
     try {
-      const id = String(request.params.id)
-      const result = await deleteOccurrenceService.execute(id)
+      const id = String(request.params.id);
+      const result = await deleteOccurrenceService.execute(id);
       return response.status(200).json(result);
     } catch (error) {
-      return next(error)
+      return next(error);
+    }
+  }
+
+  async assignToEmployee(request: Request, response: Response, next: NextFunction) {
+    try {
+      const occurrenceId = String(request.params.id);
+      const occurrence = await assignOccurrenceToEmployeeService.execute(
+        occurrenceId,
+        request.body.employeeId
+      );
+      return response.status(200).json(occurrence);
+    } catch (error) {
+      return next(error);
     }
   }
 
   async getImage(request: Request, response: Response, next: NextFunction) {
-      try {
-        const id = String(request.params.id);
-        const userImage = await getOccurrenceImageService.execute(id);
-  
-        if (!userImage) {
-          return response.status(404).json({
-            message: 'Imagem não encontrada',
-          });
-        }
-  
-        const mimeType = getImageMimeType(userImage);
-  
-        if (!mimeType) {
-          return response.status(415).json({
-            message: 'Tipo de imagem não identificado',
-          });
-        }
-  
-        response.type(mimeType);
-        return response.send(userImage);
-      } catch (error) {
-        return next(error);
+    try {
+      const id = String(request.params.id);
+      const userImage = await getOccurrenceImageService.execute(id);
+
+      if (!userImage) {
+        return response.status(404).json({
+          message: 'Imagem não encontrada',
+        });
       }
+
+      const mimeType = getImageMimeType(userImage);
+
+      if (!mimeType) {
+        return response.status(415).json({
+          message: 'Tipo de imagem não identificado',
+        });
+      }
+
+      response.type(mimeType);
+      return response.send(userImage);
+    } catch (error) {
+      return next(error);
     }
+  }
 }
 
 export const occurrenceController = new OccurrenceController();

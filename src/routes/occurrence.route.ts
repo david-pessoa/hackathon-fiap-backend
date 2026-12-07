@@ -27,3 +27,8 @@ occurrenceRouter.post(
 );
 
 occurrenceRouter.get('/:id/image', occurrenceController.getImage);
+occurrenceRouter.patch(
+  '/:id/assignment',
+  authorizeRoles('MANAGER'),
+  occurrenceController.assignToEmployee.bind(occurrenceController)
+);

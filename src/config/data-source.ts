@@ -21,6 +21,7 @@ import { CorrigeColunaCategories1795824884058 } from '../migrations/179582488405
 import { FixTypo1796258389809 } from '../migrations/1796258389809-FixTypo';
 import { FixCreatedAtColumnNameOnOccurrences1796259580885 } from '../migrations/1796259580885-Fix-created_at-ColumnName-On-Occurrences';
 import { AddCreateDateColumn1796262872462 } from '../migrations/1796262872462-AddCreateDateColumn';
+import { DeleteDuplicateTables1796656560676 } from '../migrations/1796656560676-DeleteDuplicateTables';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -54,6 +55,7 @@ export const AppDataSource = new DataSource({
     CorrigeColunaCategories1795824884058,
     FixTypo1796258389809,
     FixCreatedAtColumnNameOnOccurrences1796259580885,
-    AddCreateDateColumn1796262872462
+    AddCreateDateColumn1796262872462,
+    DeleteDuplicateTables1796656560676
   ],
 });

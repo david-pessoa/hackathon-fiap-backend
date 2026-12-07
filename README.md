@@ -134,7 +134,7 @@ IS_PRODUCTION=false
 
 AUTH_COOKIE_NAME=session
 AUTH_COOKIE_MAX_AGE_MS=3600000
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=http://localhost:3000
 ```
 
 `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` e `DB_DATABASE` configuram a conexão com o PostgreSQL. `JWT_SECRET` assina os tokens de sessão e deve ser um valor forte em produção. `FRONTEND_URL` define a origem permitida pelo CORS.
