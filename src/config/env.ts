@@ -13,7 +13,7 @@ function required(name: string, fallback?: string): string {
 const isProduction = process.env.IS_PRODUCTION?.toLowerCase() === 'true';
 
 export const env = {
-  port: Number(process.env.PORT ?? 3000),
+  port: Number(process.env.PORT ?? 5000),
   database: {
     host: required('DB_HOST', 'postgres'),
     port: Number(process.env.DB_PORT ?? 5432),

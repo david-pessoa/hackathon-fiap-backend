@@ -99,7 +99,7 @@ Preencha o arquivo `.env` com os dados do PostgreSQL e um segredo para o JWT. De
 npm run dev
 ```
 
-O servidor inicia, por padrão, em `http://localhost:3000`. As migrations são executadas automaticamente na inicialização.
+O servidor inicia, por padrão, em `http://localhost:5000`. As migrations são executadas automaticamente na inicialização.
 
 Para validar os tipos, gerar a versão compilada e executar em modo de produção:
 
@@ -115,14 +115,14 @@ Para executar os testes:
 npm run test
 ```
 
-Após iniciar a API, a documentação está disponível em [http://localhost:3000/docs](http://localhost:3000/docs).
+Após iniciar a API, a documentação está disponível em [http://localhost:5000/docs](http://localhost:5000/docs).
 
 ## Variáveis de ambiente
 
 Use o arquivo `.env.example` como base. Não versione o `.env` nem valores reais de segredo.
 
 ```env
-PORT=3000
+PORT=5000
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
