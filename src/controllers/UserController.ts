@@ -6,6 +6,7 @@ import { listUsersService } from '../services/users/ListUsersService';
 import { createUserService } from '../services/users/CreateUserService';
 import { updateUserService } from '../services/users/UpdateUserService';
 import { deleteUserService } from '../services/users/DeleteUserService';
+import { getUserCategoriesService } from '../services/users/GetUserCategoriesService';
 
 export class UserController {
   async getById(request: Request, response: Response, next: NextFunction) {
@@ -86,6 +87,16 @@ export class UserController {
   }
 
 
+
+  async getUserCategories(request: Request, response: Response, next: NextFunction) {
+    try {
+      const id = String(request.params.id);
+      const userCategories = await getUserCategoriesService.execute(id);
+      return response.send(userCategories);
+    } catch (error) {
+      return next(error);
+    }
+  }
 
   async getUserImage(request: Request, response: Response, next: NextFunction) {
     try {

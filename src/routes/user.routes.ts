@@ -32,3 +32,5 @@ userRouter.patch(
 );
 
 userRouter.delete('/:id', authorizeRoles('MANAGER'), userController.delete.bind(userController));
+
+userRouter.get('/:id/categories', authorizeRoles('MANAGER'), userController.getUserCategories.bind(userController));
