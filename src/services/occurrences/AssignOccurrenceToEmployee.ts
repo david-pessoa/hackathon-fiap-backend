@@ -23,21 +23,24 @@ export class AssignOccurrenceToEmployeeService {
     }
 
     if(employee.role.name !== 'EMPLOYEE') {
-      throw new AppError(400, 'Usuário encontrado é funcionário');
+      throw new AppError(403, 'Usuário encontrado não é funcionário');
     }
 
     const occurrence = await occurrenceRepository.findOne({
       where: { id: occurrenceId },
-      relations: ['categories'],
+      relations: ['category', 'requester', 'assignedEmployee'],
     });
 
     if (!occurrence) {
       throw new AppError(404, 'Ocorrência não encontrada');
     }
 
-    if(employee.categories?.some(category => category.id === occurrence?.category.id)) {
+    if(!employee.categories?.some(category => category.id === occurrence?.category.id)) {
       throw new AppError(403, 'Funcionário não está habilitado para a categoria desta ocorrência');
     }
+
+    occurrence.assignedEmployee = employee
+    await occurrenceRepository.save(occurrence)
 
     return {
       id: occurrence.id,
